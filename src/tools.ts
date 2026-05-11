@@ -14,8 +14,8 @@ export const searchReposSchema = {
 };
 
 export const getIssuesSchema = {
-  owner: z.string().describe("Repository owner, e.g. 'facebook'"),
-  repo: z.string().describe("Repository name, e.g. 'react'"),
+  owner: z.string().regex(/^[a-zA-Z0-9._-]+$/, "Invalid owner format").describe("Repository owner, e.g. 'facebook'"),
+  repo: z.string().regex(/^[a-zA-Z0-9._-]+$/, "Invalid repo format").describe("Repository name, e.g. 'react'"),
   state: z.enum(["open", "closed", "all"]).optional().default("open")
     .describe("Filter by issue state"),
   limit: z.number().int().min(1).max(25).optional().default(10)
@@ -23,8 +23,8 @@ export const getIssuesSchema = {
 };
 
 export const getReadmeSchema = {
-  owner: z.string().describe("Repository owner"),
-  repo: z.string().describe("Repository name"),
+  owner: z.string().regex(/^[a-zA-Z0-9._-]+$/, "Invalid owner format").describe("Repository owner"),
+  repo: z.string().regex(/^[a-zA-Z0-9._-]+$/, "Invalid repo format").describe("Repository name"),
 };
 
 // ─── Handlers ────────────────────────────────────────────────────────────────
